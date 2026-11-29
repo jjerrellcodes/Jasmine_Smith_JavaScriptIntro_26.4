@@ -27,7 +27,6 @@ let messageForm = document.querySelector('[name="leave_message"]');
 messageForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  
   const name = event.target.usersName.value;
   const email = event.target.usersEmail.value;
   const message = event.target.usersMessage.value;
@@ -49,6 +48,32 @@ messageForm.addEventListener("submit", function (event) {
     entry.remove();
   });
   newMessage.appendChild(removeButton);
-  messageList.appendChild(newMessage); 
+  messageList.appendChild(newMessage);
   messageForm.reset(); // Clears out data in form
 });
+
+fetch("https://api.github.com/users/jjerrellcodes/repos")
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error("User not found");
+    }
+    return response.json();
+  })
+  .then((repositories) => {
+    console.log("Success:", repositories);
+
+  const projectSection = document.getElementById("projects");
+  const projectList = projectSection.querySelector("ul");
+  
+  for (let i = 0; i < repositories.length; i++) {
+  let project = document.createElement("li");
+  project.innerText = repositories[i].name;
+  projectList.appendChild(project);
+}
+  })
+  .catch((error) => {
+    console.log("Error:", error.message);
+    return "Default User";
+  })
+
+

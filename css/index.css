@@ -134,6 +134,11 @@ span {
   margin-top: 60px;
 }
 
+#projects li {
+  list-style: none;
+  font-size: 20px;
+}
+
 /* //////////////////////// CONNECT ///////////////////////////////// */
 
 #connect {
