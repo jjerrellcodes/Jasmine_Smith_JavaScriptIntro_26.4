@@ -1,18 +1,33 @@
+
+
+
+
 const artistNames = ["Laura Wheeler", "Malvin Gray Johnson"];
 
 const artistHtmlIds = ["laura", "malvin"];
 
-// API Key - would have preferred to use DEMO Key, but didn't want to hit limits, which occurred when testing with DEMO Key
+// API Key - would have preferred to use DEMO Key, but didn't want to hit request limits, which occurred when testing with DEMO Key
 const apiKey = "PGCqQcWjjjtmMbjb996QjJn6PrtBmLRFBRmbpjfr";
 //const apiKey = "DEMO_KEY";
 
-// Loop through each artist
-for (let i = 0; i < artistNames.length; i++) {
-  const search = `"${artistNames[i]}"`;
+// Finds the Index of the Gallery
+let exploreGalleries = document.querySelectorAll(".exploreGalleries");
+ 
+ for (let i = 0; i < exploreGalleries.length; i++){
 
-  // First API Endpoint: Search for Artist
-  // EncodeURIComponent is a function that encodes an individual part of a URL, such as a search term or query parameter.
-  // Here I'm using it to dynamically search two artists with single fetch
+  
+
+  exploreGalleries[i].addEventListener("click", function(){
+        getArtists(i);
+
+  });
+
+}
+
+
+
+function getArtists(artistIndex){
+const search = `"${artistNames[artistIndex]}"`;
   fetch(
     `https://api.si.edu/openaccess/api/v1.0/search?api_key=${apiKey}&q=${encodeURIComponent(search)}&rows=50`,
   )
@@ -26,9 +41,13 @@ for (let i = 0; i < artistNames.length; i++) {
     .then((apiData) => {
       console.log("Success:", apiData);
 
+
       // Select the Appropriate Gallery with Artist HTML Id tag
-      const gallerySection = document.getElementById(artistHtmlIds[i]);
+      const gallerySection = document.getElementById(artistHtmlIds[artistIndex]);
       const galleryList = gallerySection.querySelector("ul");
+
+      //Clears Out gallerList so that multiple rows aren't created
+      galleryList.innerText= "";
 
       // Loop through Each Individual Artwork
       for (let i = 0; i < apiData.response.rows.length; i++) {
@@ -48,14 +67,14 @@ for (let i = 0; i < artistNames.length; i++) {
           continue;
         }
 
-        // Create Artwork List Item
+         // Create Artwork List Item
         let artworkItem = document.createElement("li");
         galleryList.appendChild(artworkItem);
+        
 
         // Create Artwork Image
         let artworkImage = document.createElement("img");
-        artworkImage.src =
-          artworkData.content.descriptiveNonRepeating.online_media.media[0].content;
+        artworkImage.src = artworkData.content.descriptiveNonRepeating.online_media.media[0].content;
         artworkImage.alt = artworkData.title;
         artworkItem.appendChild(artworkImage);
 
@@ -69,7 +88,9 @@ for (let i = 0; i < artistNames.length; i++) {
         artistName.innerText = artworkData.content.freetext.name[0].content;
         artworkItem.appendChild(artistName);
 
-        // Assign the Artwork's API ID
+        
+
+        // Assign the Artwork's API ID for Viewing of Details
         let artworkApiId = artworkData.id;
 
         // Create View Details Button
@@ -80,9 +101,17 @@ for (let i = 0; i < artistNames.length; i++) {
         viewDetailsButton.addEventListener("click", function () {
           getArtworkDetails(artworkApiId);
         });
+        
+      
       }
+      
+        
     });
+
+
 }
+
+
 
 // Modal to Display Additonal Details on Artwork
 let artworkModal = document.getElementById("artworkDialog");
@@ -117,7 +146,7 @@ function getArtworkDetails(artworkApiId) {
       artworkModal.showModal();
     });
 
-  // Close Modal
+  // Close View Details Modal
   let closeButton = document.getElementById("closeButton");
   closeButton.addEventListener("click", function () {
     artworkModal.close();
