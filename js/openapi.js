@@ -111,8 +111,6 @@ const search = `"${artistNames[artistIndex]}"`;
 
 }
 
-
-
 // Modal to Display Additonal Details on Artwork
 let artworkModal = document.getElementById("artworkDialog");
 
@@ -146,9 +144,10 @@ function getArtworkDetails(artworkApiId) {
       artworkModal.showModal();
     });
 
-  // Close View Details Modal
+ 
+}
+ // Close View Details Modal
   let closeButton = document.getElementById("closeButton");
   closeButton.addEventListener("click", function () {
     artworkModal.close();
   });
-}
